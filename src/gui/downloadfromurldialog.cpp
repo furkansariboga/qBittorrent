@@ -143,7 +143,9 @@ void DownloadFromURLDialog::onSubmit()
 
 void DownloadFromURLDialog::keyPressEvent(QKeyEvent *event)
 {
-    if ((event->modifiers() == Qt::ControlModifier) && (event->key() == Qt::Key_Return))
+    // Accept both main Return key and keypad Enter key (which has `Qt::KeypadModifier` set)
+    const bool isEnterKey = (event->key() == Qt::Key_Return) || (event->key() == Qt::Key_Enter);
+    if (isEnterKey && ((event->modifiers() & ~Qt::KeypadModifier) == Qt::ControlModifier))
     {
         onSubmit();
         return;
